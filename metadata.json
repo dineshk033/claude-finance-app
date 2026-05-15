@@ -1,0 +1,6 @@
+{
+  "name": "FinLedger — Financial Monitor",
+  "description": "A professional-grade real-time double-entry ledger for monitoring personal finances with advanced statistics and budget tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["charts", "dashboards", "finance"]
+}
