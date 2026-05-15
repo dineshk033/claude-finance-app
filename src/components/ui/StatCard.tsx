@@ -28,13 +28,13 @@ export function StatCard({ label, value, trend, type, icon, subText }: StatCardP
   const valueStyles = {
     income: "text-[#10d97e]",
     expense: "text-[#ff4d6a]",
-    safe: "text-white",
+    safe: "text-white dark:text-white light:text-[#1a1d23]",
     savings: "text-[#9b6dff]",
   };
 
   return (
     <div className={cn(
-      "bg-[#10141c] border border-white/5 rounded-[24px] p-5 relative overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:border-white/10 group",
+      "bg-[#10141c] dark:bg-[#10141c] light:bg-white border border-white/5 dark:border-white/5 light:border-black/5 rounded-[24px] p-5 relative overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:border-white/10 dark:hover:border-white/10 light:hover:border-black/5 shadow-sm group",
       "after:content-[''] after:absolute after:top-0 after:right-0 after:w-20 after:h-20 after:rounded-bl-[80px] after:opacity-[0.06] after:transition-opacity group-hover:after:opacity-[0.1]",
       typeStyles[type]
     )}>

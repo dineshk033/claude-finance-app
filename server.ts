@@ -26,16 +26,6 @@ async function startServer() {
     res.json(budgets);
   });
 
-  app.get("/api/statistics", async (req, res) => {
-    const stats = await dbService.getStatistics();
-    res.json(stats);
-  });
-
-  app.get("/api/accounts", async (req, res) => {
-    const accounts = await dbService.getAccounts();
-    res.json(accounts);
-  });
-
   app.post("/api/budgets", async (req, res) => {
     const { accountId, limit, emoji } = req.body;
     const budget = await dbService.setBudget(accountId, limit, emoji);
@@ -47,6 +37,51 @@ async function startServer() {
     res.status(204).send();
   });
 
+  app.get("/api/statistics", async (req, res) => {
+    const stats = await dbService.getStatistics();
+    res.json(stats);
+  });
+
+  app.get("/api/accounts", async (req, res) => {
+    const accounts = await dbService.getAccounts();
+    res.json(accounts);
+  });
+
+  app.post("/api/accounts", async (req, res) => {
+    const account = await dbService.addAccount(req.body);
+    res.status(201).json(account);
+  });
+
+  app.patch("/api/accounts/:id", async (req, res) => {
+    const account = await dbService.updateAccount(req.params.id, req.body);
+    res.json(account);
+  });
+
+  app.delete("/api/accounts/:id", async (req, res) => {
+    await dbService.deleteAccount(req.params.id);
+    res.status(204).send();
+  });
+
+  app.get("/api/categories", async (req, res) => {
+    const categories = await dbService.getCategories();
+    res.json(categories);
+  });
+
+  app.post("/api/categories", async (req, res) => {
+    const category = await dbService.addCategory(req.body);
+    res.status(201).json(category);
+  });
+
+  app.patch("/api/categories/:id", async (req, res) => {
+    const category = await dbService.updateCategory(req.params.id, req.body);
+    res.json(category);
+  });
+
+  app.delete("/api/categories/:id", async (req, res) => {
+    await dbService.deleteCategory(req.params.id);
+    res.status(204).send();
+  });
+
   app.post("/api/transactions", async (req, res) => {
     try {
       const validated = transactionSchema.parse(req.body);
@@ -55,6 +90,16 @@ async function startServer() {
     } catch (error: any) {
       res.status(400).json({ error: error.errors || error.message });
     }
+  });
+
+  app.patch("/api/transactions/:id", async (req, res) => {
+    const tx = await dbService.updateTransaction(req.params.id, req.body);
+    res.json(tx);
+  });
+
+  app.delete("/api/transactions/:id", async (req, res) => {
+    await dbService.deleteTransaction(req.params.id);
+    res.status(204).send();
   });
 
   // Vite middleware for development

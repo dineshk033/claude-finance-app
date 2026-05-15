@@ -39,23 +39,23 @@ export function CashFlowChart() {
 
   if (loading) {
     return (
-      <div className="bg-[#10141c] border border-white/5 rounded-[24px] p-6 h-[400px] flex items-center justify-center">
+      <div className="bg-[#10141c] dark:bg-[#10141c] light:bg-white border border-white/5 dark:border-white/5 light:border-black/5 rounded-[24px] p-6 h-[400px] flex items-center justify-center transition-colors">
         <div className="font-mono text-[10px] animate-pulse text-[#4a5368]">CALCULATING FLOWS...</div>
       </div>
     );
   }
 
   return (
-    <div className="bg-[#10141c] border border-white/5 rounded-[24px] p-6 h-[400px] flex flex-col hover:border-white/10 transition-all">
+    <div className="bg-[#10141c] dark:bg-[#10141c] light:bg-white border border-white/5 dark:border-white/5 light:border-black/5 rounded-[24px] p-6 h-[400px] flex flex-col hover:border-white/10 dark:hover:border-white/10 light:hover:border-black/5 transition-all shadow-sm">
       <div className="flex items-start justify-between mb-8">
         <div>
-          <h3 className="text-lg font-bold tracking-tight font-display">Cash Flow Trend</h3>
+          <h3 className="text-lg font-bold tracking-tight font-display dark:text-white light:text-[#1a1d23]">Cash Flow Trend</h3>
           <p className="font-mono text-[10px] text-[#4a5368] uppercase tracking-[2px] mt-0.5">Income vs Expenses · {range} view</p>
         </div>
         <select 
           value={range}
           onChange={(e) => setRange(e.target.value)}
-          className="bg-[#161b26] border border-white/10 rounded-lg px-3 py-1.5 font-mono text-[10px] text-[#f0f2f7] outline-none hover:border-[#4f7eff]/50 focus:border-[#4f7eff] transition-all cursor-pointer"
+          className="bg-[#161b26] dark:bg-[#161b26] light:bg-[#f0f2f7] border border-white/10 dark:border-white/10 light:border-black/10 rounded-lg px-3 py-1.5 font-mono text-[10px] text-[#f0f2f7] dark:text-[#f0f2f7] light:text-[#1a1d23] outline-none hover:border-[#4f7eff]/50 transition-all cursor-pointer"
         >
           <option value="3M">Last 3 Months</option>
           <option value="6M">Last 6 Months</option>

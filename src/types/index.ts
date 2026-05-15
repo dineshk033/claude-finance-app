@@ -13,6 +13,7 @@ export const transactionSchema = z.object({
   category: z.string(),
   date: z.string(),
   accountId: z.string(),
+  toAccountId: z.string().optional(),
   type: z.nativeEnum(TransactionType),
   icon: z.string().optional(),
 });
@@ -37,9 +38,22 @@ export const accountSchema = z.object({
   name: z.string(),
   balance: z.number(),
   type: z.string(),
+  icon: z.string().optional(),
+  currency: z.string().optional(),
+  monthlyBudget: z.number().optional(),
+  notes: z.string().optional(),
 });
 
 export type Account = z.infer<typeof accountSchema>;
+
+export const categorySchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  emoji: z.string(),
+  type: z.enum(['income', 'expense']),
+});
+
+export type Category = z.infer<typeof categorySchema>;
 
 export interface DashboardStats {
   totalIncome: number;

@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { dbService } from '@/src/services/db.service';
 import { StatCard } from '../ui/StatCard';
 import { TransactionList } from '../ui/TransactionList';
 import { BudgetProgress } from '../ui/BudgetProgress';
@@ -11,17 +12,22 @@ import { formatCurrency } from '@/src/lib/utils';
 export function Dashboard() {
   const { data: stats } = useQuery({
     queryKey: ['stats'],
-    queryFn: () => fetch('/api/stats').then(res => res.json()),
+    queryFn: () => dbService.getStats(),
   });
 
   const { data: budgets } = useQuery({
     queryKey: ['budgets'],
-    queryFn: () => fetch('/api/budgets').then(res => res.json()),
+    queryFn: () => dbService.getBudgets(),
   });
 
   const { data: transactions } = useQuery({
     queryKey: ['transactions'],
-    queryFn: () => fetch('/api/transactions').then(res => res.json()),
+    queryFn: () => dbService.getTransactions(),
+  });
+
+  const { data: accounts } = useQuery({
+    queryKey: ['accounts'],
+    queryFn: () => dbService.getAccounts(),
   });
 
   return (
@@ -89,7 +95,10 @@ export function Dashboard() {
           <BudgetProgress budgets={budgets || []} />
         </div>
         <div className="col-span-7 max-2xl:col-span-12">
-          <TransactionList transactions={transactions || []} />
+          <TransactionList 
+            transactions={transactions || []} 
+            accounts={accounts || []}
+          />
         </div>
       </div>
     </div>

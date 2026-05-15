@@ -1,10 +1,21 @@
-import { Transaction, Budget, Account, DashboardStats, TransactionType, StatisticsData } from '../types';
+import { Transaction, Budget, Account, DashboardStats, TransactionType, StatisticsData, Category } from '../types';
 
 // Concrete Mock Data
+const MOCK_CATEGORIES: Category[] = [
+  { id: 'c1', name: 'Salary', emoji: '💼', type: 'income' },
+  { id: 'c2', name: 'Investments', emoji: '📈', type: 'income' },
+  { id: 'c3', name: 'Groceries', emoji: '🛒', type: 'expense' },
+  { id: 'c4', name: 'Dining', emoji: '🍕', type: 'expense' },
+  { id: 'c5', name: 'Transport', emoji: '🚗', type: 'expense' },
+  { id: 'c6', name: 'Utilities', emoji: '⚡', type: 'expense' },
+  { id: 'c7', name: 'Shopping', emoji: '🛍️', type: 'expense' },
+  { id: 'c8', name: 'Housing', emoji: '🏠', type: 'expense' },
+];
+
 const MOCK_ACCOUNTS: Account[] = [
-  { id: '1', name: 'HDFC Bank', balance: 95444, type: 'Savings' },
-  { id: '2', name: 'RD Account', balance: 91916, type: 'Investment' },
-  { id: '3', name: 'Home Loan', balance: -134651, type: 'Loan' },
+  { id: '1', name: 'HDFC Bank', balance: 95444, type: 'asset', icon: '🏦', currency: 'INR' },
+  { id: '2', name: 'RD Account', balance: 91916, type: 'asset', icon: '📈', currency: 'INR' },
+  { id: '3', name: 'Home Loan', balance: -4844832, type: 'liability', icon: '🏠', currency: 'INR' },
 ];
 
 const MOCK_BUDGETS: Budget[] = [
@@ -44,32 +55,67 @@ const MOCK_STATISTICS: StatisticsData = {
 };
 
 const MOCK_TRANSACTIONS: Transaction[] = [
-  // Historical Data for April
-  { id: 'h1', name: 'April Salary', amount: 69706, category: 'Income', date: '2026-04-01', accountId: '1', type: TransactionType.INCOME, icon: '💼' },
-  { id: 'h2', name: 'Home Loan EMI', amount: 13461, category: 'Housing', date: '2026-04-06', accountId: '3', type: TransactionType.EXPENSE, icon: '🏠' },
-  { id: 'h3', name: 'Groceries', amount: 12540, category: 'Groceries', date: '2026-04-10', accountId: '1', type: TransactionType.EXPENSE, icon: '🛒' },
-  { id: 'h4', name: 'Dining', amount: 8520, category: 'Dining', date: '2026-04-15', accountId: '1', type: TransactionType.EXPENSE, icon: '🍕' },
-  { id: 'h5', name: 'Utilities', amount: 4521, category: 'Utilities', date: '2026-04-20', accountId: '1', type: TransactionType.EXPENSE, icon: '⚡' },
-  { id: 'h6', name: 'Shopping', amount: 6479, category: 'Shopping', date: '2026-04-25', accountId: '1', type: TransactionType.EXPENSE, icon: '🛍️' },
+  // May 2026
+  { id: 't1', name: 'May Salary Credit', amount: 78302, category: 'Income', date: '2026-05-01T10:30:00Z', accountId: '1', type: TransactionType.INCOME, icon: '💼' },
+  { id: 't2', name: 'Home Loan EMI', amount: 13461, category: 'Housing', date: '2026-05-06T09:15:00Z', accountId: '3', type: TransactionType.EXPENSE, icon: '🏠' },
+  { id: 't3', name: 'Transport Fuel', amount: 2842, category: 'Transport', date: '2026-05-04T18:45:00Z', accountId: '1', type: TransactionType.EXPENSE, icon: '🚗' },
+  { id: 't4', name: 'RD Contribution', amount: 7986, category: 'Savings', date: '2026-05-15T07:30:00Z', accountId: '2', type: TransactionType.TRANSFER, icon: '📈' },
+  { id: 't5', name: 'Utilities Bill', amount: 542, category: 'Utilities', date: '2026-05-08T11:20:00Z', accountId: '1', type: TransactionType.EXPENSE, icon: '⚡' },
+  { id: 't6', name: 'Grocery Store', amount: 3420, category: 'Groceries', date: '2026-05-12T14:20:00Z', accountId: '1', type: TransactionType.EXPENSE, icon: '🛒' },
+  
+  // April 2026
+  { id: 'h1', name: 'April Salary', amount: 69706, category: 'Income', date: '2026-04-01T10:00:00Z', accountId: '1', type: TransactionType.INCOME, icon: '💼' },
+  { id: 'h2', name: 'Home Loan EMI', amount: 13461, category: 'Housing', date: '2026-04-06T09:00:00Z', accountId: '3', type: TransactionType.EXPENSE, icon: '🏠' },
+  { id: 'h3', name: 'Big Basket', amount: 12540, category: 'Groceries', date: '2026-04-10T16:30:00Z', accountId: '1', type: TransactionType.EXPENSE, icon: '🛒' },
+  { id: 'h4', name: 'Pizza Hut', amount: 8520, category: 'Dining', date: '2026-04-15T21:00:00Z', accountId: '1', type: TransactionType.EXPENSE, icon: '🍕' },
+  { id: 'h5', name: 'Electricity Bill', amount: 4521, category: 'Utilities', date: '2026-04-20T11:00:00Z', accountId: '1', type: TransactionType.EXPENSE, icon: '⚡' },
+  { id: 'h6', name: 'Zara Shopping', amount: 6479, category: 'Shopping', date: '2026-04-25T17:45:00Z', accountId: '1', type: TransactionType.EXPENSE, icon: '🛍️' },
+  { id: 'h6a', name: 'Uber Ride', amount: 450, category: 'Transport', date: '2026-04-22T08:30:00Z', accountId: '1', type: TransactionType.EXPENSE, icon: '🚗' },
 
-  // Historical Data for March
-  { id: 'h7', name: 'March Salary', amount: 74993, category: 'Income', date: '2026-03-01', accountId: '1', type: TransactionType.INCOME, icon: '💼' },
-  { id: 'h8', name: 'Home Loan EMI', amount: 13461, category: 'Housing', date: '2026-03-06', accountId: '3', type: TransactionType.EXPENSE, icon: '🏠' },
-  { id: 'h9', name: 'Groceries', amount: 10540, category: 'Groceries', date: '2026-03-10', accountId: '1', type: TransactionType.EXPENSE, icon: '🛒' },
-  { id: 'h10', name: 'Dining', amount: 7017, category: 'Dining', date: '2026-03-15', accountId: '1', type: TransactionType.EXPENSE, icon: '🍕' },
-  { id: 'h11', name: 'Transport', amount: 6000, category: 'Transport', date: '2026-03-20', accountId: '1', type: TransactionType.EXPENSE, icon: '🚗' },
-  { id: 'h12', name: 'Utilities', amount: 4000, category: 'Utilities', date: '2026-03-22', accountId: '1', type: TransactionType.EXPENSE, icon: '⚡' },
+  // March 2026
+  { id: 'h7', name: 'March Salary', amount: 74993, category: 'Income', date: '2026-03-01T10:00:00Z', accountId: '1', type: TransactionType.INCOME, icon: '💼' },
+  { id: 'h8', name: 'Home Loan EMI', amount: 13461, category: 'Housing', date: '2026-03-06T09:00:00Z', accountId: '3', type: TransactionType.EXPENSE, icon: '🏠' },
+  { id: 'h9', name: 'Local Market', amount: 10540, category: 'Groceries', date: '2026-03-10T11:00:00Z', accountId: '1', type: TransactionType.EXPENSE, icon: '🛒' },
+  { id: 'h10', name: 'Starbucks', amount: 7017, category: 'Dining', date: '2026-03-15T15:30:00Z', accountId: '1', type: TransactionType.EXPENSE, icon: '☕' },
+  { id: 'h11', name: 'Shell Petrol', amount: 6000, category: 'Transport', date: '2026-03-20T19:00:00Z', accountId: '1', type: TransactionType.EXPENSE, icon: '🚗' },
+  { id: 'h12', name: 'Water Bill', amount: 4000, category: 'Utilities', date: '2026-03-22T10:00:00Z', accountId: '1', type: TransactionType.EXPENSE, icon: '💧' },
+  { id: 'h12a', name: 'Amazon Shopping', amount: 2500, category: 'Shopping', date: '2026-03-18T14:00:00Z', accountId: '1', type: TransactionType.EXPENSE, icon: '📦' },
 
-  // Current Month: May
-  { id: 't1', name: 'May Salary Credit', amount: 78302, category: 'Income', date: '2026-05-01', accountId: '1', type: TransactionType.INCOME, icon: '💼' },
-  { id: 't2', name: 'Home Loan EMI', amount: 13461, category: 'Housing', date: '2026-05-06', accountId: '3', type: TransactionType.EXPENSE, icon: '🏠' },
-  { id: 't3', name: 'Transport Fuel', amount: 2842, category: 'Transport', date: '2026-05-04', accountId: '1', type: TransactionType.EXPENSE, icon: '🚗' },
-  { id: 't4', name: 'RD Contribution', amount: 7986, category: 'Savings', date: '2026-05-15', accountId: '2', type: TransactionType.TRANSFER, icon: '📈' },
-  { id: 't5', name: 'Utilities Bill', amount: 542, category: 'Utilities', date: '2026-05-08', accountId: '1', type: TransactionType.EXPENSE, icon: '⚡' },
+  // February 2026
+  { id: 'f1', name: 'Feb Salary', amount: 65020, category: 'Income', date: '2026-02-01T10:00:00Z', accountId: '1', type: TransactionType.INCOME, icon: '💼' },
+  { id: 'f2', name: 'Home Loan EMI', amount: 13461, category: 'Housing', date: '2026-02-06T09:00:00Z', accountId: '3', type: TransactionType.EXPENSE, icon: '🏠' },
+  { id: 'f3', name: 'Medical Expense', amount: 3500, category: 'Healthcare', date: '2026-02-12T11:30:00Z', accountId: '1', type: TransactionType.EXPENSE, icon: '🏥' },
+  { id: 'f4', name: 'Dinner Party', amount: 5000, category: 'Dining', date: '2026-02-14T20:00:00Z', accountId: '1', type: TransactionType.EXPENSE, icon: '🍷' },
+  { id: 'f5', name: 'Mobile Recharge', amount: 799, category: 'Utilities', date: '2026-02-18T10:00:00Z', accountId: '1', type: TransactionType.EXPENSE, icon: '📱' },
+  { id: 'f6', name: 'Fuel', amount: 3200, category: 'Transport', date: '2026-02-22T15:00:00Z', accountId: '1', type: TransactionType.EXPENSE, icon: '🚗' },
+
+  // January 2026
+  { id: 'j1', name: 'Jan Salary', amount: 67541, category: 'Income', date: '2026-01-01T10:00:00Z', accountId: '1', type: TransactionType.INCOME, icon: '💼' },
+  { id: 'j2', name: 'Home Loan EMI', amount: 13461, category: 'Housing', date: '2026-01-06T09:00:00Z', accountId: '3', type: TransactionType.EXPENSE, icon: '🏠' },
+  { id: 'j3', name: 'New Year Party', amount: 12000, category: 'Entertainment', date: '2026-01-01T22:00:00Z', accountId: '1', type: TransactionType.EXPENSE, icon: '🎉' },
+  { id: 'j4', name: 'Gym Membership', amount: 15000, category: 'Health', date: '2026-01-05T18:00:00Z', accountId: '1', type: TransactionType.EXPENSE, icon: '🏋️' },
+  { id: 'j5', name: 'Internet Bill', amount: 1299, category: 'Utilities', date: '2026-01-10T10:00:00Z', accountId: '1', type: TransactionType.EXPENSE, icon: '🌐' },
+
+  // December 2025
+  { id: 'd1', name: 'Dec Salary', amount: 55654, category: 'Income', date: '2025-12-01T10:00:00Z', accountId: '1', type: TransactionType.INCOME, icon: '💼' },
+  { id: 'd2', name: 'Home Loan EMI', amount: 13461, category: 'Housing', date: '2025-12-06T09:00:00Z', accountId: '3', type: TransactionType.EXPENSE, icon: '🏠' },
+  { id: 'd3', name: 'Christmas Shopping', amount: 15000, category: 'Shopping', date: '2025-12-20T15:00:00Z', accountId: '1', type: TransactionType.EXPENSE, icon: '🎄' },
+  { id: 'd4', name: 'Travel Tickets', amount: 8500, category: 'Travel', date: '2025-12-15T08:00:00Z', accountId: '1', type: TransactionType.EXPENSE, icon: '✈️' },
 ];
 
 class DatabaseService {
+  private async fetchApi<T>(path: string, options?: RequestInit): Promise<T> {
+    if (typeof window === 'undefined') return [] as any; // Shorthand for server-side if someone calls it incorrectly
+    const res = await fetch(path, options);
+    if (!res.ok) throw new Error(`API error: ${res.statusText}`);
+    return res.json();
+  }
+
   async getStats(): Promise<DashboardStats> {
+    if (typeof window !== 'undefined') {
+      return this.fetchApi<DashboardStats>('/api/stats');
+    }
+
     // Current month stats only
     const now = new Date('2026-05-15');
     const currentMonth = now.getMonth();
@@ -111,10 +157,16 @@ class DatabaseService {
   }
 
   async getTransactions(): Promise<Transaction[]> {
+    if (typeof window !== 'undefined') {
+      return this.fetchApi<Transaction[]>('/api/transactions');
+    }
     return MOCK_TRANSACTIONS;
   }
 
   async getStatistics(): Promise<StatisticsData> {
+    if (typeof window !== 'undefined') {
+      return this.fetchApi<StatisticsData>('/api/statistics');
+    }
     const now = new Date('2026-05-15');
     const currentMonth = now.getMonth();
     const currentYear = now.getFullYear();
@@ -190,10 +242,20 @@ class DatabaseService {
   }
 
   async getBudgets(): Promise<Budget[]> {
+    if (typeof window !== 'undefined') {
+      return this.fetchApi<Budget[]>('/api/budgets');
+    }
     return MOCK_BUDGETS;
   }
 
   async setBudget(accountId: string, limit: number, emoji?: string): Promise<Budget> {
+    if (typeof window !== 'undefined') {
+      return this.fetchApi<Budget>('/api/budgets', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ accountId, limit, emoji })
+      });
+    }
     const existing = MOCK_BUDGETS.find(b => b.id === accountId || b.category === accountId);
     if (existing) {
       existing.limit = limit;
@@ -212,6 +274,10 @@ class DatabaseService {
   }
 
   async deleteBudget(id: string): Promise<void> {
+    if (typeof window !== 'undefined') {
+      await fetch(`/api/budgets/${id}`, { method: 'DELETE' });
+      return;
+    }
     const index = MOCK_BUDGETS.findIndex(b => b.id === id);
     if (index !== -1) {
       MOCK_BUDGETS.splice(index, 1);
@@ -219,13 +285,131 @@ class DatabaseService {
   }
 
   async getAccounts(): Promise<Account[]> {
+    if (typeof window !== 'undefined') {
+      return this.fetchApi<Account[]>('/api/accounts');
+    }
     return MOCK_ACCOUNTS;
   }
 
+  async addAccount(account: Omit<Account, 'id'>): Promise<Account> {
+    if (typeof window !== 'undefined') {
+      return this.fetchApi<Account>('/api/accounts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(account)
+      });
+    }
+    const newAccount = { ...account, id: Math.random().toString(36).substr(2, 9) };
+    MOCK_ACCOUNTS.push(newAccount);
+    return newAccount;
+  }
+
+  async updateAccount(id: string, updates: Partial<Account>): Promise<Account> {
+    if (typeof window !== 'undefined') {
+      return this.fetchApi<Account>(`/api/accounts/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(updates)
+      });
+    }
+    const index = MOCK_ACCOUNTS.findIndex(acc => acc.id === id);
+    if (index === -1) throw new Error('Account not found');
+    MOCK_ACCOUNTS[index] = { ...MOCK_ACCOUNTS[index], ...updates };
+    return MOCK_ACCOUNTS[index];
+  }
+
+  async deleteAccount(id: string): Promise<void> {
+    if (typeof window !== 'undefined') {
+      await fetch(`/api/accounts/${id}`, { method: 'DELETE' });
+      return;
+    }
+    const index = MOCK_ACCOUNTS.findIndex(acc => acc.id === id);
+    if (index !== -1) {
+      MOCK_ACCOUNTS.splice(index, 1);
+    }
+  }
+
   async addTransaction(transaction: Omit<Transaction, 'id'>): Promise<Transaction> {
+    if (typeof window !== 'undefined') {
+      return this.fetchApi<Transaction>('/api/transactions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(transaction)
+      });
+    }
     const newTx = { ...transaction, id: Math.random().toString(36).substr(2, 9) };
     MOCK_TRANSACTIONS.unshift(newTx);
     return newTx;
+  }
+
+  async updateTransaction(id: string, updates: Partial<Transaction>): Promise<Transaction> {
+    if (typeof window !== 'undefined') {
+      return this.fetchApi<Transaction>(`/api/transactions/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(updates)
+      });
+    }
+    const index = MOCK_TRANSACTIONS.findIndex(tx => tx.id === id);
+    if (index === -1) throw new Error('Transaction not found');
+    MOCK_TRANSACTIONS[index] = { ...MOCK_TRANSACTIONS[index], ...updates };
+    return MOCK_TRANSACTIONS[index];
+  }
+
+  async deleteTransaction(id: string): Promise<void> {
+    if (typeof window !== 'undefined') {
+      await fetch(`/api/transactions/${id}`, { method: 'DELETE' });
+      return;
+    }
+    const index = MOCK_TRANSACTIONS.findIndex(tx => tx.id === id);
+    if (index !== -1) {
+      MOCK_TRANSACTIONS.splice(index, 1);
+    }
+  }
+
+  async getCategories(): Promise<Category[]> {
+    if (typeof window !== 'undefined') {
+      return this.fetchApi<Category[]>('/api/categories');
+    }
+    return MOCK_CATEGORIES;
+  }
+
+  async addCategory(category: Omit<Category, 'id'>): Promise<Category> {
+    if (typeof window !== 'undefined') {
+      return this.fetchApi<Category>('/api/categories', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(category)
+      });
+    }
+    const newCategory = { ...category, id: Math.random().toString(36).substr(2, 9) };
+    MOCK_CATEGORIES.push(newCategory);
+    return newCategory;
+  }
+
+  async updateCategory(id: string, updates: Partial<Category>): Promise<Category> {
+    if (typeof window !== 'undefined') {
+      return this.fetchApi<Category>(`/api/categories/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(updates)
+      });
+    }
+    const index = MOCK_CATEGORIES.findIndex(cat => cat.id === id);
+    if (index === -1) throw new Error('Category not found');
+    MOCK_CATEGORIES[index] = { ...MOCK_CATEGORIES[index], ...updates };
+    return MOCK_CATEGORIES[index];
+  }
+
+  async deleteCategory(id: string): Promise<void> {
+    if (typeof window !== 'undefined') {
+      await fetch(`/api/categories/${id}`, { method: 'DELETE' });
+      return;
+    }
+    const index = MOCK_CATEGORIES.findIndex(cat => cat.id === id);
+    if (index !== -1) {
+      MOCK_CATEGORIES.splice(index, 1);
+    }
   }
 }
 

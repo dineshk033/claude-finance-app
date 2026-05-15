@@ -27,17 +27,17 @@ export function ExpenseDonut() {
 
   if (loading) {
     return (
-      <div className="bg-[#10141c] border border-white/5 rounded-[24px] p-6 h-full flex items-center justify-center">
+      <div className="bg-[#10141c] dark:bg-[#10141c] light:bg-white border border-white/5 dark:border-white/5 light:border-black/5 rounded-[24px] p-6 h-full flex items-center justify-center transition-colors">
         <div className="font-mono text-[10px] animate-pulse text-[#4a5368]">ANALYZING VELOCITY...</div>
       </div>
     );
   }
 
   return (
-    <div className="bg-[#10141c] border border-white/5 rounded-[24px] p-6 h-full flex flex-col hover:border-white/10 transition-all">
+    <div className="bg-[#10141c] dark:bg-[#10141c] light:bg-white border border-white/5 dark:border-white/5 light:border-black/5 rounded-[24px] p-6 h-full flex flex-col hover:border-white/10 dark:hover:border-white/10 light:hover:border-black/5 shadow-sm transition-all">
       <div className="flex items-start justify-between mb-2">
         <div>
-          <h3 className="text-lg font-bold tracking-tight font-display">Expense Velocity</h3>
+          <h3 className="text-lg font-bold tracking-tight font-display dark:text-white light:text-[#1a1d23]">Expense Velocity</h3>
           <p className="font-mono text-[10px] text-[#4a5368] uppercase tracking-[2px] mt-0.5">Category breakdown · May</p>
         </div>
         <button className="font-mono text-[10px] text-[#4f7eff] uppercase tracking-[2px] hover:underline">All →</button>
@@ -75,8 +75,8 @@ export function ExpenseDonut() {
         {data.map((item) => (
           <div key={item.name} className="flex items-center gap-2 group">
             <div className="w-1.5 h-1.5 rounded-sm shrink-0" style={{ backgroundColor: item.color }} />
-            <div className="text-[11px] text-[#7c8599] flex-1 group-hover:text-[#f0f2f7] transition-colors truncate">{item.name}</div>
-            <div className="font-mono text-[11px] font-bold whitespace-nowrap">{formatCurrency(item.value)}</div>
+            <div className="text-[11px] text-[#7c8599] flex-1 dark:group-hover:text-[#f0f2f7] light:group-hover:text-[#1a1d23] transition-colors truncate">{item.name}</div>
+            <div className="font-mono text-[11px] font-bold whitespace-nowrap dark:text-[#f0f2f7] light:text-[#1a1d23]">{formatCurrency(item.value)}</div>
           </div>
         ))}
       </div>
