@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import { Landmark, Plus, ArrowRight, MoreHorizontal, Wallet, CreditCard, TrendingUp, ShoppingCart, Trash2, Edit2, ShieldAlert } from 'lucide-react';
 import { Account, Budget, Category } from '@/src/types';
 import { dbService } from '@/src/services/db.service';
@@ -7,6 +8,7 @@ import { AccountModal } from '../AccountModal';
 import { CategoryModal } from '../CategoryModal';
 
 export function Accounts() {
+  const queryClient = useQueryClient();
   const [accounts, setAccounts] = useState<Account[]>([]);
   const [budgets, setBudgets] = useState<Budget[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
@@ -40,6 +42,12 @@ export function Accounts() {
     } else {
       await dbService.addAccount(accountData);
     }
+    
+    // Invalidate React Query cache
+    queryClient.invalidateQueries({ queryKey: ['accounts'] });
+    queryClient.invalidateQueries({ queryKey: ['stats'] });
+    queryClient.invalidateQueries({ queryKey: ['statistics'] });
+
     setIsModalOpen(false);
     setEditingAccount(null);
     refreshData();
@@ -48,6 +56,12 @@ export function Accounts() {
   const handleDeleteAccount = async (id: string) => {
     if (confirm('Are you sure you want to delete this account? This will not affect existing transactions but might orphan them in the view.')) {
       await dbService.deleteAccount(id);
+      
+      // Invalidate React Query cache
+      queryClient.invalidateQueries({ queryKey: ['accounts'] });
+      queryClient.invalidateQueries({ queryKey: ['stats'] });
+      queryClient.invalidateQueries({ queryKey: ['statistics'] });
+
       refreshData();
     }
   };
@@ -58,6 +72,11 @@ export function Accounts() {
     } else {
       await dbService.addCategory(categoryData);
     }
+
+    // Invalidate React Query cache
+    queryClient.invalidateQueries({ queryKey: ['categories'] });
+    queryClient.invalidateQueries({ queryKey: ['stats'] });
+
     setIsCategoryModalOpen(false);
     setEditingCategory(null);
     refreshData();
@@ -66,6 +85,11 @@ export function Accounts() {
   const handleDeleteCategory = async (id: string) => {
     if (confirm('Delete this category? Transactions using it will lose their category label.')) {
       await dbService.deleteCategory(id);
+
+      // Invalidate React Query cache
+      queryClient.invalidateQueries({ queryKey: ['categories'] });
+      queryClient.invalidateQueries({ queryKey: ['stats'] });
+
       refreshData();
     }
   };

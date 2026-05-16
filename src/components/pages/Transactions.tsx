@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import { ClipboardList, Plus, Search, Filter, ArrowUpDown, DownloadCloud, UploadCloud, MoreVertical, Edit2, Trash2 } from 'lucide-react';
 import { Transaction, TransactionType, Account, Category } from '@/src/types';
 import { dbService } from '@/src/services/db.service';
@@ -7,6 +8,7 @@ import { cn } from '@/src/lib/utils';
 import { TransactionModal } from '../TransactionModal';
 
 export function Transactions() {
+  const queryClient = useQueryClient();
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [accounts, setAccounts] = useState<Account[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
@@ -44,6 +46,13 @@ export function Transactions() {
     } else {
       await dbService.addTransaction(txData);
     }
+    
+    // Invalidate React Query cache for other pages (Dashboard, etc.)
+    queryClient.invalidateQueries({ queryKey: ['transactions'] });
+    queryClient.invalidateQueries({ queryKey: ['stats'] });
+    queryClient.invalidateQueries({ queryKey: ['accounts'] });
+    queryClient.invalidateQueries({ queryKey: ['statistics'] });
+
     await refreshData();
     setIsModalOpen(false);
     setEditingTx(null);
@@ -57,6 +66,13 @@ export function Transactions() {
   const handleDelete = async (id: string) => {
     if (confirm('Are you sure you want to delete this transaction?')) {
       await dbService.deleteTransaction(id);
+      
+      // Invalidate React Query cache
+      queryClient.invalidateQueries({ queryKey: ['transactions'] });
+      queryClient.invalidateQueries({ queryKey: ['stats'] });
+      queryClient.invalidateQueries({ queryKey: ['accounts'] });
+      queryClient.invalidateQueries({ queryKey: ['statistics'] });
+
       await refreshData();
     }
   };

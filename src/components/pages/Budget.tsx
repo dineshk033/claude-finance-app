@@ -1,11 +1,12 @@
 import { useQuery } from '@tanstack/react-query';
 import { formatCurrency, cn } from '@/src/lib/utils';
 import { AlertCircle, Plus } from 'lucide-react';
+import { dbService } from '@/src/services/db.service';
 
 export function Budget() {
   const { data: budgets } = useQuery({
     queryKey: ['budgets'],
-    queryFn: () => fetch('/api/budgets').then(res => res.json()),
+    queryFn: () => dbService.getBudgets(),
   });
 
   const totalBudget = budgets?.reduce((acc: number, b: any) => acc + b.limit, 0) || 0;
